@@ -1,24 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:nuts"
-    },
-    {
-      "tag": "${dependent}:nuts"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "${dependent}:caramel"
-    },
-    {
-      "tag": "${dependent}:chocolates"
-    },
-    {
-      "tag": "${dependent}:salts"
-    }
+    "#c:nuts",
+    "#c:nuts",
+    "minecraft:sugar",
+    "#c:caramel",
+    "#c:chocolates",
+    "#c:salts"
   ],
   "result": {
     "id": "croptopia:protein_bar",

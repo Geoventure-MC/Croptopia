@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:blackbeans"
-    },
-    {
-      "tag": "${dependent}:blackbeans"
-    },
-    {
-      "tag": "${dependent}:tomatoes"
-    },
-    {
-      "tag": "${dependent}:lettuce"
-    },
-    {
-      "tag": "${dependent}:tortillas"
-    }
+    "#c:blackbeans",
+    "#c:blackbeans",
+    "#c:tomatoes",
+    "#c:lettuce",
+    "#c:tortillas"
   ],
   "result": {
     "id": "croptopia:tostada",

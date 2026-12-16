@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:cucumbers"
-    }
+    "#c:cucumbers"
   ],
   "result": {
     "count": 1,

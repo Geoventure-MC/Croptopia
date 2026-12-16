@@ -1,16 +1,8 @@
 pluginManagement {
     repositories {
-        maven {
-            name = 'Fabric'
-            url = 'https://maven.fabricmc.net/'
-        }
-        maven {
-            name = 'Sponge Snapshots'
-            url = 'https://repo.spongepowered.org/repository/maven-public/'
-        }
-        maven { url = 'https://maven.neoforged.net/releases' }
-        maven { url = 'https://maven.parchmentmc.org' }
+        mavenLocal()
         gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
     }
 }
 
@@ -18,9 +10,6 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 
+// Portage 26.3 (Geoventure) : un seul projet NeoForge ; le code commun (src) et le code NeoForge (forge/src) y sont
+// compilés ensemble. Le sous-projet Fabric n'est pas porté.
 rootProject.name = 'croptopia3'
-
-//include 'shared'
-include 'fabric'
-include 'forge'
-

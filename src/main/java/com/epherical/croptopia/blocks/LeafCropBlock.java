@@ -45,7 +45,7 @@ public class LeafCropBlock extends CroptopiaCropBlock {
 
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader $$0, BlockPos $$1, BlockState $$2) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(this);
     }
 
@@ -60,10 +60,10 @@ public class LeafCropBlock extends CroptopiaCropBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, LevelReader world, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         int distance = getDistanceFromLog(neighborState) + 1;
         if (distance != 1 || state.getValue(DISTANCE) != distance) {
-            world.scheduleTick(pos, this, 1);
+            ticks.scheduleTick(pos, this, 1);
         }
 
         return state;
@@ -136,7 +136,7 @@ public class LeafCropBlock extends CroptopiaCropBlock {
     }
 
     @Override
-    public int getLightBlock(BlockState state, BlockGetter world, BlockPos pos) {
+    protected int getLightDampening(BlockState state) {
         return 1;
     }
 

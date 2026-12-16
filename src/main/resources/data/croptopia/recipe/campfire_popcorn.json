@@ -1,8 +1,6 @@
 {
   "type": "minecraft:campfire_cooking",
-  "ingredient": {
-    "tag": "${dependent}:corn"
-  },
+  "ingredient": "#c:corn",
   "result": {
     "id": "croptopia:popcorn"
   },

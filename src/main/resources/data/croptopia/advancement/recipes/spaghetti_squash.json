@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:squashes"
+            "tag": "c:squashes"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:spaghetti_squash"
+        "recipes": "croptopia:spaghetti_squash"
       }
     }
   },

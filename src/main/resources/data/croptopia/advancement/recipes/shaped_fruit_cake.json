@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:cinnamon"]
+            "items": [
+              "croptopia:cinnamon"
+            ]
           }
         ]
       }
@@ -21,7 +23,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:nutmegs"
+            "tag": "c:nutmegs"
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_fruit_cake"
+        "recipes": "croptopia:shaped_fruit_cake"
       }
     }
   },

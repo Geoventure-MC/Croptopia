@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:greenbeans"
-    }
+    "#c:greenbeans"
   ],
   "result": {
     "count": 1,

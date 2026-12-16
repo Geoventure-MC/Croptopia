@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:bananas"
+            "tag": "c:bananas"
           }
         ]
       }
@@ -21,7 +21,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:cinnamon"]
+            "items": [
+              "croptopia:cinnamon"
+            ]
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:banana_nut_bread"
+        "recipes": "croptopia:banana_nut_bread"
       }
     }
   },

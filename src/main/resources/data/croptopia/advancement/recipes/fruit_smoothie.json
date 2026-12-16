@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:fruits"
+            "tag": "c:fruits"
           }
         ]
       }
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:milks"
+            "tag": "c:milks"
           }
         ]
       }
@@ -31,7 +31,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:ice"]
+            "items": [
+              "minecraft:ice"
+            ]
           }
         ]
       }
@@ -39,7 +41,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:fruit_smoothie"
+        "recipes": "croptopia:fruit_smoothie"
       }
     }
   },

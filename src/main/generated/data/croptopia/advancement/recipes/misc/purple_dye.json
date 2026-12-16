@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:purple_dye"
+        "recipes": "minecraft:purple_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

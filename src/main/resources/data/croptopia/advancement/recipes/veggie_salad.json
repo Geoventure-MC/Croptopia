@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "croptopia:cucumber_juice"
+      "croptopia:veggie_salad"
     ]
   },
   "criteria": {
@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:cucumbers"
+            "tag": "c:cucumbers"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:tomato_juice"
+        "recipes": "croptopia:tomato_juice"
       }
     }
   },

@@ -1,4 +1,3 @@
-
 {
   "type": "minecraft:block",
   "pools": [
@@ -10,20 +9,16 @@
           "name": "croptopia:dragonfruit"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "croptopia:dragonfruit_crop",
-          "properties": {
-            "age": "3"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "croptopia:dragonfruit_crop",
+        "state": {
+          "age": "3"
         }
-      ]
+      }
     }
   ],
-  "functions": [
-    {
-      "function": "minecraft:explosion_decay"
-    }
-  ]
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  }
 }

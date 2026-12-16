@@ -88,7 +88,7 @@ public class CroptopiaCropBlock extends CropBlock {
     }
 
     @Override
-    public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
+    public void fallOn(Level world, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
         super.fallOn(world, state, pos, entity, fallDistance);
     }
 

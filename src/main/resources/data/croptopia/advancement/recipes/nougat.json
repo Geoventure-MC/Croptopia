@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:sugar"]
+            "items": [
+              "minecraft:sugar"
+            ]
           }
         ]
       }
@@ -21,7 +23,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:nuts"
+            "tag": "c:nuts"
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:nougat"
+        "recipes": "croptopia:nougat"
       }
     }
   },

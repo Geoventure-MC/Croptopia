@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#${dependent}:saguaros"
+            "items": "#c:saguaros"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "croptopia:saguaro_juice"
+        "recipes": "croptopia:saguaro_juice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

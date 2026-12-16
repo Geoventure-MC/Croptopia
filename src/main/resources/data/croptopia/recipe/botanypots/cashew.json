@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    }
+  ],
   "bookshelf:load_conditions": [
     {
       "type": "bookshelf:item_exists",
@@ -20,7 +26,7 @@
   },
   "drops": [
     {
-      "chance": 1.00,
+      "chance": 1.0,
       "output": {
         "item": "croptopia:cashew"
       },
@@ -40,12 +46,6 @@
       "values": [
         "botanypots"
       ]
-    }
-  ],
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "botanypots"
     }
   ]
 }

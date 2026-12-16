@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:artichokes"
+            "tag": "c:artichokes"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:artichoke_dip"
+        "recipes": "croptopia:artichoke_dip"
       }
     }
   },

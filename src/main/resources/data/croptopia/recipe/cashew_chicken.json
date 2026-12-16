@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:cashews"
-    },
-    {
-      "item": "minecraft:cooked_chicken"
-    },
-    {
-      "tag": "${dependent}:soy_sauces"
-    },
-    {
-      "tag": "${dependent}:cabbage"
-    },
-    {
-      "item": "minecraft:carrot"
-    }
+    "#c:cashews",
+    "minecraft:cooked_chicken",
+    "#c:soy_sauces",
+    "#c:cabbage",
+    "minecraft:carrot"
   ],
   "result": {
     "id": "croptopia:cashew_chicken",

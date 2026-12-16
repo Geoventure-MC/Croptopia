@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:strawberries"
+            "tag": "c:strawberries"
           }
         ]
       }
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:bananas"
+            "tag": "c:bananas"
           }
         ]
       }
@@ -31,7 +31,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:grapes"
+            "tag": "c:grapes"
           }
         ]
       }
@@ -41,7 +41,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:apple"]
+            "items": [
+              "minecraft:apple"
+            ]
           }
         ]
       }
@@ -49,7 +51,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:fruit_salad"
+        "recipes": "croptopia:fruit_salad"
       }
     }
   },

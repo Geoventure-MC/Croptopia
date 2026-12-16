@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:artichokes"
-    }
+    "#c:artichokes"
   ],
   "result": {
     "count": 1,

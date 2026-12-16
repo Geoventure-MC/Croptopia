@@ -1,27 +1,13 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "tag": "${dependent}:kale"
-    },
-    {
-      "item": "minecraft:ice"
-    },
-    {
-      "tag": "${dependent}:milks"
-    },
-    {
-      "tag": "${dependent}:mangos"
-    },
-    {
-      "tag": "${dependent}:yoghurts"
-    },
-    {
-      "tag": "${dependent}:tomatoes"
-    }
+    "minecraft:glass_bottle",
+    "#c:kale",
+    "minecraft:ice",
+    "#c:milks",
+    "#c:mangos",
+    "#c:yoghurts",
+    "#c:tomatoes"
   ],
   "result": {
     "id": "croptopia:kale_smoothie",

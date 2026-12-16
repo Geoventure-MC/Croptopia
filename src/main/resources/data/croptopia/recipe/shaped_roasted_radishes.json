@@ -6,24 +6,12 @@
     "465"
   ],
   "key": {
-    "1": {
-      "tag": "${dependent}:radishes"
-    },
-    "2": {
-      "tag": "${dependent}:olive_oils"
-    },
-    "3": {
-      "tag": "${dependent}:garlic"
-    },
-    "4": {
-      "tag": "${dependent}:salts"
-    },
-    "5": {
-      "item": "croptopia:pepper"
-    },
-    "6": {
-      "item": "croptopia:frying_pan"
-    }
+    "1": "#c:radishes",
+    "2": "#c:olive_oils",
+    "3": "#c:garlic",
+    "4": "#c:salts",
+    "5": "croptopia:pepper",
+    "6": "croptopia:frying_pan"
   },
   "result": {
     "id": "croptopia:roasted_radishes",

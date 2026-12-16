@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:bowl"
-    },
-    {
-      "tag": "${dependent}:milks"
-    },
-    {
-      "tag": "${dependent}:strawberries"
-    }
+    "minecraft:bowl",
+    "#c:milks",
+    "#c:strawberries"
   ],
   "result": {
     "id": "croptopia:yoghurt",

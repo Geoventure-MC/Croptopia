@@ -1,24 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "tag": "${dependent}:fruits"
-    },
-    {
-      "tag": "${dependent}:fruits"
-    },
-    {
-      "tag": "${dependent}:fruits"
-    },
-    {
-      "item": "minecraft:ice"
-    },
-    {
-      "tag": "${dependent}:milks"
-    }
+    "minecraft:glass_bottle",
+    "#c:fruits",
+    "#c:fruits",
+    "#c:fruits",
+    "minecraft:ice",
+    "#c:milks"
   ],
   "result": {
     "id": "croptopia:fruit_smoothie",

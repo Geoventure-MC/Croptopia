@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "croptopia:egg_pie"
+      "croptopia:chili_relleno"
     ]
   },
   "criteria": {
@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:egg"]
+            "items": [
+              "minecraft:egg"
+            ]
           }
         ]
       }
@@ -21,7 +23,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:pepper"]
+            "items": [
+              "croptopia:pepper"
+            ]
           }
         ]
       }
@@ -31,7 +35,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:flour"
+            "tag": "c:flour"
           }
         ]
       }
@@ -39,7 +43,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:egg_pie"
+        "recipes": "croptopia:chili_relleno"
       }
     }
   },

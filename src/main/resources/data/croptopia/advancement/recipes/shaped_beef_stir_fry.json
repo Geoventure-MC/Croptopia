@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:broccoli"
+            "tag": "c:broccoli"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_beef_stir_fry"
+        "recipes": "croptopia:shaped_beef_stir_fry"
       }
     }
   },

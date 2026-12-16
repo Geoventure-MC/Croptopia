@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:whipping_cream"]
+            "items": [
+              "croptopia:whipping_cream"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:tres_leche_cake"
+        "recipes": "croptopia:tres_leche_cake"
       }
     }
   },

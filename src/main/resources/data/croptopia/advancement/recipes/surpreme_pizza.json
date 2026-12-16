@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "croptopia:surpreme_pizza"
+      "croptopia:supreme_pizza"
     ]
   },
   "criteria": {
@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:olives"
+            "tag": "c:olives"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:surpreme_pizza"
+        "recipes": "croptopia:supreme_pizza"
       }
     }
   },

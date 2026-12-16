@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:toasts"
-    },
-    {
-      "tag": "${dependent}:butters"
-    }
+    "#c:toasts",
+    "#c:butters"
   ],
   "result": {
     "id": "croptopia:buttered_toast",

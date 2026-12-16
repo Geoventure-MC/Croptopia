@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:nether_wart"]
+            "items": [
+              "minecraft:nether_wart"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_nether_wart_stew"
+        "recipes": "croptopia:shaped_nether_wart_stew"
       }
     }
   },

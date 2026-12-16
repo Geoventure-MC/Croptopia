@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:potato"]
+            "items": [
+              "minecraft:potato"
+            ]
           }
         ]
       }
@@ -21,7 +23,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:cooking_pot"]
+            "items": [
+              "croptopia:cooking_pot"
+            ]
           }
         ]
       }
@@ -29,7 +33,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:french_fries"
+        "recipes": "croptopia:french_fries"
       }
     }
   },

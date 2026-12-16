@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#${dependent}:blackberries"
+            "items": "#c:blackberries"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "croptopia:blackberry_jam"
+        "recipes": "croptopia:blackberry_jam"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

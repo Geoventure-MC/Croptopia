@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:coffee"]
+            "items": [
+              "croptopia:coffee"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:pumpkin_spice_latte"
+        "recipes": "croptopia:pumpkin_spice_latte"
       }
     }
   },

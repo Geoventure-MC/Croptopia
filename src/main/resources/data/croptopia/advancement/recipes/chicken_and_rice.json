@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:rice"
+            "tag": "c:rice"
           }
         ]
       }
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:chicken_and_rice"
+        "recipes": "croptopia:chicken_and_rice"
       }
     }
   },

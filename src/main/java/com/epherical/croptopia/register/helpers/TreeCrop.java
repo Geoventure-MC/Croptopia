@@ -13,16 +13,14 @@ import com.epherical.croptopia.util.FoodConstructor;
 import com.epherical.croptopia.util.ItemConvertibleWithPlural;
 import com.epherical.croptopia.util.RegisterFunction;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
@@ -49,25 +47,22 @@ public class TreeCrop implements ItemConvertibleWithPlural, BlockConvertible {
     private Block leaves;
 
     private Block leafType;
-
-    private ConfiguredFeature<TreeConfiguration, ?> treeConfig;
     private Item saplingItem;
     private Block saplingBlock;
 
     private final FoodConstructor constructor;
 
-    private final ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureKey;
+    private final ResourceKey<Feature> configuredFeatureKey;
     private final ResourceKey<PlacedFeature> placedFeatureKey;
 
     public TreeCrop(String name, boolean plural, Block logType, Block leafType, TagCategory category, FoodConstructor constructor, int base, int randA, int randB,
-                    ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureKey, ResourceKey<PlacedFeature> placedFeatureKey) {
+                    ResourceKey<Feature> configuredFeatureKey, ResourceKey<PlacedFeature> placedFeatureKey) {
         Objects.requireNonNull(leafType);
         Objects.requireNonNull(category);
         Objects.requireNonNull(logType);
         // TERRIBLE CODE DESIGN
         Content.BLOCK_REGISTER.reg(register -> {
             registerBlock(register);
-            treeConfig = createTreeGen(base, randA, randB, logType, leafType, leaves);
         });
         Content.ITEM_REGISTER.reg(this::registerItem);
         // TERRIBLE CODE DESIGN
@@ -107,10 +102,6 @@ public class TreeCrop implements ItemConvertibleWithPlural, BlockConvertible {
         return item;
     }
 
-    public ConfiguredFeature<TreeConfiguration, ?> getTreeConfig() {
-        return treeConfig;
-    }
-
     public Block getSaplingBlock() {
         return saplingBlock;
     }
@@ -127,7 +118,7 @@ public class TreeCrop implements ItemConvertibleWithPlural, BlockConvertible {
         return category;
     }
 
-    public ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeatureKey() {
+    public ResourceKey<Feature> getConfiguredFeatureKey() {
         return configuredFeatureKey;
     }
 
@@ -174,20 +165,12 @@ public class TreeCrop implements ItemConvertibleWithPlural, BlockConvertible {
         leafBlocks.add(asBlock());
     }
 
-    private static TreeGrower createTree(ResourceKey<ConfiguredFeature<?, ?>> key) {
-        return new TreeGrower(key.location().toString(), Optional.empty(), Optional.of(key), Optional.empty());
+    private static TreeGrower createTree(ResourceKey<Feature> key) {
+        return new TreeGrower(key.identifier().toString(), net.minecraft.util.random.WeightedList.of(), net.minecraft.util.random.WeightedList.of(key), net.minecraft.util.random.WeightedList.of(), null);
     }
 
     public static List<TreeCrop> copy() {
         return TREE_CROPS;
     }
 
-    public static ConfiguredFeature<TreeConfiguration, ?> createTreeGen(int i, int j, int k, Block logType, Block leafType, Block leafCrop) {
-        return new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-                SimpleStateProvider.simple(logType.defaultBlockState()),
-                new StraightTrunkPlacer(i, j, k),
-                new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(leafType.defaultBlockState(), 90).add(leafCrop.defaultBlockState().setValue(LeafCropBlock.AGE, 3), 20).build()),
-                new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
-                new TwoLayersFeatureSize(1, 0, 2)).ignoreVines().build());
-    }
 }

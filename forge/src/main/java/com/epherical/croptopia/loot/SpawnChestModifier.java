@@ -14,8 +14,8 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import org.jetbrains.annotations.NotNull;
@@ -38,15 +38,15 @@ public class SpawnChestModifier extends LootModifier {
      *
      * @param conditionsIn the LootItemCondition that need to be matched before the loot is modified.
      */
-    protected SpawnChestModifier(LootItemCondition[] conditionsIn) {
-        super(conditionsIn);
+    protected SpawnChestModifier(java.util.Optional<net.minecraft.core.Holder<LootItemCondition>> conditionsIn, int priority) {
+        super(conditionsIn, priority);
         LootPool.Builder builder = new LootPool.Builder();
-        builder.setRolls(ConstantValue.exactly(1));
-        builder.setBonusRolls(ConstantValue.exactly(0));
+        builder.setRolls(ContextIntProviders.exactly(1));
+        builder.setBonusRolls(ContextFloatProviders.exactly(0));
         for (Item seed : CroptopiaMod.seeds) {
             builder.add(LootItem.lootTableItem(seed)
                     .setWeight(2)
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(3, 8), false))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 8), false))
             );
         }
         table = builder.build();

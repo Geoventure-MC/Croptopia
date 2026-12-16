@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:food_press"]
+            "items": [
+              "croptopia:food_press"
+            ]
           }
         ]
       }
@@ -21,7 +23,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:peanuts"
+            "tag": "c:peanuts"
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_peanut_butter"
+        "recipes": "croptopia:shaped_peanut_butter"
       }
     }
   },

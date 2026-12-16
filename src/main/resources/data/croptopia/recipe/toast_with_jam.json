@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:toasts"
-    },
-    {
-      "tag": "${dependent}:jams"
-    }
+    "#c:toasts",
+    "#c:jams"
   ],
   "result": {
     "id": "croptopia:toast_with_jam",

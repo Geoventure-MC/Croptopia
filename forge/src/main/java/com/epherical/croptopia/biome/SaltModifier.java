@@ -26,7 +26,7 @@ public record SaltModifier(GenerationStep.Decoration step, Holder<PlacedFeature>
             CroptopiaForge.BIOME_SERIALIZER.register("salt", SaltModifier::makeCodec);
 
     @Override
-    public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
+    public void modify(net.minecraft.core.RegistryAccess registries, Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
         if (phase == Phase.ADD && mod.config().generateSaltInWorld && !biome.is(Tags.Biomes.IS_SWAMP)) {
             BiomeGenerationSettingsBuilder generation = builder.getGenerationSettings();
             generation.addFeature(step, features);

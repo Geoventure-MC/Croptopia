@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:blackberries"
-    }
+    "#c:blackberries"
   ],
   "result": {
     "count": 1,

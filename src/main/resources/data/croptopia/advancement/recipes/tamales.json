@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:corn_husk"]
+            "items": [
+              "croptopia:corn_husk"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:tamales"
+        "recipes": "croptopia:tamales"
       }
     }
   },

@@ -2,7 +2,6 @@ package com.epherical.croptopia.listeners;
 
 import com.epherical.croptopia.blocks.LeafCropBlock;
 import com.epherical.croptopia.events.HarvestEvent;
-import com.epherical.croptopia.mixin.AgeInvokerMixin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -27,15 +26,13 @@ public class Harvest {
     public void onHarvest(PlayerInteractEvent.RightClickBlock event) {
         if (mod.config().rightClickHarvest && !event.getEntity().isSpectator()) {
             if (!(event.getEntity().getMainHandItem().getItem() instanceof BoneMealItem)) {
-                if (!event.getLevel().isClientSide) {
+                if (!event.getLevel().isClientSide()) {
                     Level world = event.getLevel();
                     BlockPos pos = event.getPos();
                     BlockState blockClicked = event.getLevel().getBlockState(pos);
-                    if (blockClicked.getBlock() instanceof CropBlock block && block instanceof AgeInvokerMixin mixin) {
-                        IntegerProperty property = mixin.doGetAgeProperty();
-                        int age = blockClicked.getValue(property);
-                        if (age == block.getMaxAge()) {
-                            HarvestEvent harvestedCropEvent = new HarvestEvent(event.getEntity(), blockClicked, withAge(blockClicked, property, 0));
+                    if (blockClicked.getBlock() instanceof CropBlock block) { // 26.3 : accesseurs publics, sans mixin
+                        if (block.isMaxAge(blockClicked)) {
+                            HarvestEvent harvestedCropEvent = new HarvestEvent(event.getEntity(), blockClicked, resetAge(blockClicked, block));
                             NeoForge.EVENT_BUS.post(harvestedCropEvent);
                             world.setBlock(pos, harvestedCropEvent.getTurnedState(), 2);
                             if (blockClicked.getBlock() instanceof LeafCropBlock) {
@@ -51,6 +48,14 @@ public class Harvest {
                 }
             }
         }
+    }
+
+    /** L'état récolté : l'âge remis à 0, les autres propriétés (feuilles, orientation) gardées. */
+    private static BlockState resetAge(BlockState state, CropBlock block) {
+        if (block.getStateDefinition().getProperty("age") instanceof IntegerProperty age) {
+            return state.setValue(age, 0);
+        }
+        return block.getStateForAge(0);
     }
 
     public BlockState withAge(BlockState state, IntegerProperty property, int age) {

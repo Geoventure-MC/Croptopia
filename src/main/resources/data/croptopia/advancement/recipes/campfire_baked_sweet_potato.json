@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:sweetpotatos"
+            "tag": "c:sweetpotatos"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:campfire_baked_sweet_potato"
+        "recipes": "croptopia:campfire_baked_sweet_potato"
       }
     }
   },

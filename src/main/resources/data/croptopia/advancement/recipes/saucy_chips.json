@@ -21,7 +21,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:potato_chips"]
+            "items": [
+              "croptopia:potato_chips"
+            ]
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:saucy_chips"
+        "recipes": "croptopia:saucy_chips"
       }
     }
   },

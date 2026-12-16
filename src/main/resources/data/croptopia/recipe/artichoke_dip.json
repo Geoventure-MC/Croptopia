@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:artichokes"
-    },
-    {
-      "tag": "${dependent}:cheeses"
-    }
+    "#c:artichokes",
+    "#c:cheeses"
   ],
   "result": {
     "id": "croptopia:artichoke_dip",

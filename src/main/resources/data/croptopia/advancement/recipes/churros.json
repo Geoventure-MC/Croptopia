@@ -2,7 +2,7 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "croptopia:milk_milkshake"
+      "croptopia:churros"
     ]
   },
   "criteria": {
@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:cinnamon"]
+            "items": [
+              "croptopia:cinnamon"
+            ]
           }
         ]
       }
@@ -21,7 +23,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:milks"
+            "tag": "c:milks"
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:milk_milkshake"
+        "recipes": "croptopia:churros"
       }
     }
   },

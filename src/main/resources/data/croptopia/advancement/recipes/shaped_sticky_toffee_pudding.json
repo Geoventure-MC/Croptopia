@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:vanilla"
+            "tag": "c:vanilla"
           }
         ]
       }
@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:dates"
+            "tag": "c:dates"
           }
         ]
       }
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_sticky_toffee_pudding"
+        "recipes": "croptopia:shaped_sticky_toffee_pudding"
       }
     }
   },

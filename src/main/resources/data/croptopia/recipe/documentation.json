@@ -1,18 +1,16 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "patchouli"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:crops"
-    },
-    {
-      "tag": "${dependent}:crops"
-    },
-    {
-      "tag": "${dependent}:crops"
-    },
-    {
-      "item": "minecraft:book"
-    }
+    "#c:crops",
+    "#c:crops",
+    "#c:crops",
+    "minecraft:book"
   ],
   "result": {
     "id": "croptopia:guide",
@@ -24,12 +22,6 @@
       "values": [
         "patchouli"
       ]
-    }
-  ],
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "patchouli"
     }
   ]
 }

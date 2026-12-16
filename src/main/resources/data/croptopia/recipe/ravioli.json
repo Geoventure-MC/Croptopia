@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:noodles"
-    },
-    {
-      "tag": "${dependent}:cheeses"
-    }
+    "#c:noodles",
+    "#c:cheeses"
   ],
   "result": {
     "id": "croptopia:ravioli",

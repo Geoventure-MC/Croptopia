@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:frying_pan"]
+            "items": [
+              "croptopia:frying_pan"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_beef_wellington"
+        "recipes": "croptopia:shaped_beef_wellington"
       }
     }
   },

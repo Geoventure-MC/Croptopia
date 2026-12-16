@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:corn"
+            "tag": "c:corn"
           }
         ]
       }
@@ -21,7 +21,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:sugar"]
+            "items": [
+              "minecraft:sugar"
+            ]
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:candied_nuts"
+        "recipes": "croptopia:candied_nuts"
       }
     }
   },

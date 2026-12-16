@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:kiwis"
-    }
+    "#c:kiwis"
   ],
   "result": {
     "count": 1,

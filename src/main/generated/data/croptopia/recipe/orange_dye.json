@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:turmeric"
-    },
-    {
-      "tag": "${dependent}:turmeric"
-    },
-    {
-      "tag": "${dependent}:turmeric"
-    }
+    "#c:turmeric",
+    "#c:turmeric",
+    "#c:turmeric"
   ],
   "result": {
     "count": 2,

@@ -20,27 +20,22 @@ import com.epherical.croptopia.register.Content;
 import com.epherical.croptopia.register.helpers.FarmlandCrop;
 import com.epherical.croptopia.register.helpers.TreeCrop;
 import com.epherical.croptopia.register.helpers.Utensil;
-import com.epherical.epherolib.libs.org.spongepowered.configurate.hocon.HoconConfigurationLoader;
 import com.google.common.collect.Sets;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockColors;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Parrot;
-import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.parrot.Parrot;
+import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -108,9 +103,17 @@ public class CroptopiaForge {
         bus.addListener(this::enqueueIMC);
         bus.addListener(this::processIMC);
         bus.addListener(this::doClientStuff);
+        bus.addListener(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent.class, event -> mod.registerCompost(event));
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) {
+            CroptopiaClientColors.register(bus);
+        }
         BIOME_MODIFIER.register(bus);
         BIOME_SERIALIZER.register(bus);
-        BIOME_SERIALIZER.register("salt", SaltModifier::makeCodec);
+        // 26.3 : chaque modificateur de biome inscrit son codec dans sa classe (SERIALIZER) ; on les charge ici, avant le
+        // gel des registres. L'ancienne ligne register("salt") en double faisait échouer l'inscription.
+        java.util.Objects.requireNonNull(com.epherical.croptopia.biome.CropModifier.SERIALIZER);
+        java.util.Objects.requireNonNull(SaltModifier.SERIALIZER);
+        java.util.Objects.requireNonNull(com.epherical.croptopia.biome.TreeModifier.SERIALIZER);
         GLM.register(bus);
         GLM.register("spawn_loot", SpawnChestModifier.CODEC);
         GLM.register("entity_modifier", EntityModifier.CODEC);
@@ -122,24 +125,19 @@ public class CroptopiaForge {
         NeoForge.EVENT_BUS.register(new Harvest());
         NeoForge.EVENT_BUS.register(new BlockBreakEvent());
         //MinecraftForge.EVENT_BUS.addListener(this::onDatapackRegister);
-        //MinecraftForge.EVENT_BUS.register(new CroptopiaVillagerTrades());
+        // Échanges de villageois : désactivés par l'amont, classe retirée au portage 26.3 (échanges pilotés par les données).
         NeoForge.EVENT_BUS.register(new EntitySpawn());
         //ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, config.config);
 
         // Register ourselves for server and other game events we are interested in
-        mod = new CroptopiaMod(new ForgeAdapter(), new CroptopiaConfig(HoconConfigurationLoader.builder(), "croptopia_v3.conf"));
+        mod = new CroptopiaMod(new ForgeAdapter(), new CroptopiaConfig().load(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("croptopia.json")));
     }
 
     private void setup(final FMLCommonSetupEvent event) {
-        mod.registerCompost();
     }
 
     private void doClientStuff(final FMLClientSetupEvent event) {
-        // do something that can only be done on the client
-        ClientFunctions functions = new ClientFunctions();
-        functions.registerBlockLayers(block -> ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped()));
-        BlockColors colors = Minecraft.getInstance().getBlockColors();
-        colors.register(functions.registerLeafColors(), functions.leaves());
+        // 26.3 : la couche de rendu (découpe) se déduit de la transparence des textures ; plus d'appel à faire ici.
     }
 
     private void enqueueIMC(final InterModEnqueueEvent event) {
@@ -167,24 +165,24 @@ public class CroptopiaForge {
 
     // You can use EventBusSubscriber to automatically subscribe events on the contained class (this is subscribing to the MOD
     // Event bus for receiving Registry Events)
-    @EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber
     public static class RegistryEvents {
 
         @SubscribeEvent
         public static void registerTag(BuildCreativeModeTabContentsEvent event) {
             // not a fan of forges event compared to fabrics.
-            if (event.getTab().equals(CreativeModeTabs.NATURAL_BLOCKS)) {
-                event.getEntries().putAfter(new ItemStack(Items.MANGROVE_PROPAGULE), new ItemStack(Content.CINNAMON.getSapling()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            if (event.getTabKey().equals(CreativeModeTabs.NATURAL_BLOCKS)) {
+                event.insertAfter(new ItemStack(Items.MANGROVE_PROPAGULE), new ItemStack(Content.CINNAMON.getSapling()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 TreeCrop.TREE_CROPS.stream().map(TreeCrop::getSaplingItem).map(ItemStack::new).forEachOrdered(stack -> {
-                    event.getEntries().putAfter(new ItemStack(Items.FLOWERING_AZALEA), stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                    event.insertAfter(new ItemStack(Items.FLOWERING_AZALEA), stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 });
                 FarmlandCrop.FARMLAND_CROPS.stream().map(FarmlandCrop::getSeedItem).map(ItemStack::new).forEachOrdered(stack -> {
-                    event.getEntries().putAfter(new ItemStack(Items.NETHER_WART), stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                    event.insertAfter(new ItemStack(Items.NETHER_WART), stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 });
-                event.getEntries().putBefore(new ItemStack(Items.COAL_ORE), new ItemStack(Content.SALT_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            } else if (event.getTab().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
+                event.insertBefore(new ItemStack(Items.COAL_ORE), new ItemStack(Content.SALT_ORE), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            } else if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
                 Utensil.copy().stream().map(ItemStack::new).forEachOrdered(stack -> {
-                    event.getEntries().putAfter(new ItemStack(Items.FLINT_AND_STEEL), stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                    event.insertAfter(new ItemStack(Items.FLINT_AND_STEEL), stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 });
             }
         }
@@ -196,11 +194,12 @@ public class CroptopiaForge {
                         .title(Component.translatable("itemGroup.croptopia"))
                         .displayItems((featureFlagSet, output) ->
                                 BuiltInRegistries.ITEM.entrySet().stream()
-                                        .filter(entry -> entry.getKey().location().getNamespace().equals(MOD_ID))
+                                        .filter(entry -> entry.getKey().identifier().getNamespace().equals(MOD_ID))
                                         .sorted(Comparator.comparing(entry -> BuiltInRegistries.ITEM.getId(entry.getValue())))
                                         .forEach(entry -> output.accept(entry.getValue())))
                         .icon(() -> new ItemStack(Content.COFFEE)).build();
-                Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath(MOD_ID, "croptopia"), CROPTOPIA_ITEM_GROUP);
+                Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "croptopia"), CROPTOPIA_ITEM_GROUP);
+                CroptopiaMod.registering = createIdentifier(ItemNamesV2.GUIDE);
                 Content.GUIDE = new GuideBookItem(createGroup());
                 event.register(Registries.ITEM, createIdentifier(ItemNamesV2.GUIDE), () -> Content.GUIDE);
 
@@ -209,11 +208,9 @@ public class CroptopiaForge {
                     if (Content.ITEM_REGISTER.getManipulations().containsKey(id)) {
                         itemSupplier = Content.ITEM_REGISTER.getManipulations().get(id);
                     }
+                    CroptopiaMod.registering = id;
                     Item item = itemSupplier.get();
                     event.register(Registries.ITEM, id, () -> item);
-                    if (item instanceof ItemNameBlockItem) {
-                        ((ItemNameBlockItem) item).registerBlocks(Item.BY_BLOCK, item);
-                    }
                     if (item instanceof SeedItem it) {
                         // maybe not needed anymore
                         CroptopiaCropBlock block = (CroptopiaCropBlock) (it).getBlock();
@@ -227,6 +224,7 @@ public class CroptopiaForge {
                     if (Content.BLOCK_REGISTER.getManipulations().containsKey(id)) {
                         supplier = Content.BLOCK_REGISTER.getManipulations().get(id);
                     }
+                    CroptopiaMod.registering = id;
                     Block block = supplier.get();
                     event.register(Registries.BLOCK, id, () -> block);
                     return block;
@@ -236,8 +234,8 @@ public class CroptopiaForge {
         }
     }
 
-    public static ResourceLocation createIdentifier(String name) {
-        return ResourceLocation.fromNamespaceAndPath(MiscNames.MOD_ID, name);
+    public static Identifier createIdentifier(String name) {
+        return Identifier.fromNamespaceAndPath(MiscNames.MOD_ID, name);
     }
 
     private static void modifyVillagerFoodItems() {

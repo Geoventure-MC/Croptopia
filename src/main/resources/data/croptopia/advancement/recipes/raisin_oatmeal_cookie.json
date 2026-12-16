@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:raisins"
+            "tag": "c:raisins"
           }
         ]
       }
@@ -21,7 +21,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:raisin_oatmeal_cookie"]
+            "items": [
+              "croptopia:raisin_oatmeal_cookie"
+            ]
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:raisin_oatmeal_cookie"
+        "recipes": "croptopia:raisin_oatmeal_cookie"
       }
     }
   },

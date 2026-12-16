@@ -1,82 +1,69 @@
 plugins {
-    id 'java'
-    id 'org.spongepowered.gradle.vanilla' version '0.2.1-SNAPSHOT'
-    id 'net.neoforged.gradle.userdev' version '7.0.145' apply(false)
-    id 'org.spongepowered.mixin' version "0.7-SNAPSHOT" apply(false)
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
-/*apply plugin: 'java'*/
+version = "${mod_version}+${minecraft_version}"
+group = maven_group
 
-allprojects {
-    apply plugin: 'java-library'
-    apply plugin: 'maven-publish'
-    version = mod_version
-    group = maven_group
+base { archivesName = "${archives_base_name}-${minecraft_version}-NEOFORGE" }
 
-    repositories {
-        mavenLocal()
-    }
-}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
-subprojects {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
-
-    repositories {
-        mavenCentral()
-        maven { url "https://repo.spongepowered.org/repository/maven-public/"}
-    }
-
-    tasks.withType(GenerateModuleMetadata).configureEach {
-        enabled = false
-    }
-}
-
-minecraft {
-    version(mc_ver)
-}
-
-dependencies {
-    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
-    compileOnlyApi('org.jetbrains:annotations:23.0.0')
-    compileOnlyApi('com.epherical.epherolib:EpheroLib:1.2.0-1.20.6')
+// Portage 26.3 : code commun + code NeoForge dans un seul ensemble de sources.
+sourceSets.main {
+    java.srcDirs = ['src/main/java', 'forge/src/main/java']
+    resources.srcDirs = ['src/main/resources', 'src/main/generated', 'forge/src/main/resources']
+    resources.exclude 'croptopia_v3.conf', '.cache', 'fabric.mod.json'
 }
 
 sourceSets {
-    main {
-        resources {
-            srcDirs += [
-                    "src/main/generated"
-            ]
+    // Tests GameTest du portage 26.3 : compilés contre main, jamais empaquetés.
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        server { server() }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'croptopia'
+        }
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+    mods {
+        croptopia {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
 }
 
-task sourceJar(type: Jar) {
-    archiveClassifier = 'sources'
-    from sourceSets.main.allSource
+repositories {
+    maven { url = 'https://maven.blamejared.com' }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '5000']
+}
+
+tasks.named('processResources', ProcessResources) {
+    def props = [mod_version: mod_version, minecraft_version_range: minecraft_version_range, neo_version_range: neo_version_range]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
 }
 
 publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            artifactId = "${archives_base_name}"
-            //version = version + "-${mc_ver}"
-            // add all the jars that should be included when publishing to maven
-            from (rootProject.components.java)
-
-            artifact sourceJar
-        }
-    }
-
-    repositories {
-        maven {
-            name = "EphericalMaven"
-            url = "https://maven.epherical.com/releases"
-            credentials {
-                username = m_user
-                password = m_pass
-            }
-        }
-    }
+    publications { register('mavenJava', MavenPublication) { from components.java } }
+    repositories { maven { url "file://${project.projectDir}/repo" } }
 }

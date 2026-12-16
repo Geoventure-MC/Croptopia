@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:peanut_butter"]
+            "items": [
+              "croptopia:peanut_butter"
+            ]
           }
         ]
       }
@@ -21,7 +23,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:jams"
+            "tag": "c:jams"
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:peanut_butter_and_jam"
+        "recipes": "croptopia:peanut_butter_and_jam"
       }
     }
   },

@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:mortar_and_pestle"]
+            "items": [
+              "croptopia:mortar_and_pestle"
+            ]
           }
         ]
       }
@@ -21,7 +23,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:chile_peppers"
+            "tag": "c:chile_peppers"
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:paprika"
+        "recipes": "croptopia:paprika"
       }
     }
   },

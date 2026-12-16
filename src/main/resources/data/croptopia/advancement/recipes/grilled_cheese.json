@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:frying_pan"]
+            "items": [
+              "croptopia:frying_pan"
+            ]
           }
         ]
       }
@@ -21,7 +23,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:cheeses"
+            "tag": "c:cheeses"
           }
         ]
       }
@@ -29,7 +31,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:grilled_cheese"
+        "recipes": "croptopia:grilled_cheese"
       }
     }
   },

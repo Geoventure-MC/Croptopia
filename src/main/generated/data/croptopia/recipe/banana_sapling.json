@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:bananas"
-    },
-    {
-      "tag": "${dependent}:bananas"
-    },
-    {
-      "tag": "minecraft:saplings"
-    }
+    "#c:bananas",
+    "#c:bananas",
+    "#minecraft:saplings"
   ],
   "result": {
     "count": 1,

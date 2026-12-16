@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:milks"
-    },
-    {
-      "tag": "${dependent}:limes"
-    },
-    {
-      "tag": "${dependent}:salts"
-    }
+    "#c:milks",
+    "#c:limes",
+    "#c:salts"
   ],
   "result": {
     "id": "croptopia:crema",

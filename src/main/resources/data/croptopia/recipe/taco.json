@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:tortillas"
-    },
-    {
-      "tag": "${dependent}:cheeses"
-    },
-    {
-      "tag": "${dependent}:lettuce"
-    },
-    {
-      "item": "croptopia:salsa"
-    },
-    {
-      "tag": "croptopia:meat_replacements"
-    }
+    "#c:tortillas",
+    "#c:cheeses",
+    "#c:lettuce",
+    "croptopia:salsa",
+    "#croptopia:meat_replacements"
   ],
   "result": {
     "id": "croptopia:taco",

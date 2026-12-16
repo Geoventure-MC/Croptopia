@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:greenbeans"
+            "tag": "c:greenbeans"
           }
         ]
       }
@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_buttered_green_beans"
+        "recipes": "croptopia:shaped_buttered_green_beans"
       }
     }
   },

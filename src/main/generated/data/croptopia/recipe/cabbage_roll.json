@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "1": {
-      "tag": "croptopia:beef_replacements"
-    },
-    "2": {
-      "tag": "${dependent}:onions"
-    },
-    "4": {
-      "tag": "${dependent}:salts"
-    },
-    "5": {
-      "tag": "${dependent}:cabbage"
-    },
-    "6": {
-      "tag": "${dependent}:rice"
-    },
-    "8": {
-      "item": "croptopia:frying_pan"
-    }
+    "1": "#croptopia:beef_replacements",
+    "2": "#c:onions",
+    "4": "#c:salts",
+    "5": "#c:cabbage",
+    "6": "#c:rice",
+    "8": "croptopia:frying_pan"
   },
   "pattern": [
     "121",

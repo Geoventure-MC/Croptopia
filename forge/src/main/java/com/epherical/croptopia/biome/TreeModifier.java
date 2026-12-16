@@ -3,7 +3,6 @@ package com.epherical.croptopia.biome;
 import com.epherical.croptopia.CroptopiaForge;
 import com.epherical.croptopia.common.MiscNames;
 import com.epherical.croptopia.config.TreeConfiguration;
-import com.epherical.croptopia.mixin.ServerLifecycleHookAccessor;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -36,14 +35,13 @@ public record TreeModifier(GenerationStep.Decoration step, HolderSet<PlacedFeatu
             CroptopiaForge.BIOME_SERIALIZER.register("trees", TreeModifier::makeCodec);
 
     @Override
-    public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
+    public void modify(net.minecraft.core.RegistryAccess registries, Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
         if (phase == Phase.ADD) {
             biome.unwrapKey().ifPresent(biomeResourceKey -> {
                 BiomeGenerationSettingsBuilder generation = builder.getGenerationSettings();
                 Collection<TreeConfiguration> strings = mod.config().treeMap.get(biomeResourceKey);
-                MinecraftServer server = ServerLifecycleHookAccessor.getServer();
                 for (TreeConfiguration config : strings) {
-                    HolderLookup.RegistryLookup<PlacedFeature> placedFeatureRegistryLookup = server.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
+                    HolderLookup.RegistryLookup<PlacedFeature> placedFeatureRegistryLookup = registries.lookupOrThrow(Registries.PLACED_FEATURE);
                     generation.addFeature(step, placedFeatureRegistryLookup.getOrThrow(config.getFeatureKey()));
                 }
             });

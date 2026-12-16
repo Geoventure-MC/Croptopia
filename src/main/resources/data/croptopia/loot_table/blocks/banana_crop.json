@@ -1,4 +1,3 @@
-
 {
   "type": "minecraft:block",
   "pools": [
@@ -10,20 +9,16 @@
           "name": "croptopia:banana"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "croptopia:banana_crop",
-          "properties": {
-            "age": "3"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "croptopia:banana_crop",
+        "state": {
+          "age": "3"
         }
-      ]
+      }
     }
   ],
-  "functions": [
-    {
-      "function": "minecraft:explosion_decay"
-    }
-  ]
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  }
 }

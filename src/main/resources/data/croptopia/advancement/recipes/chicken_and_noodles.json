@@ -21,7 +21,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "${dependent}:noodles"
+            "tag": "c:noodles"
           }
         ]
       }
@@ -29,7 +29,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:chicken_and_noodles"
+        "recipes": "croptopia:chicken_and_noodles"
       }
     }
   },

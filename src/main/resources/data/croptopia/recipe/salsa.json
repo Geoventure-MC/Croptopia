@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:tomatoes"
-    },
-    {
-      "tag": "${dependent}:chile_peppers"
-    },
-    {
-      "tag": "${dependent}:salts"
-    },
-    {
-      "tag": "${dependent}:limes"
-    },
-    {
-      "tag": "${dependent}:tomatillos"
-    }
+    "#c:tomatoes",
+    "#c:chile_peppers",
+    "#c:salts",
+    "#c:limes",
+    "#c:tomatillos"
   ],
   "result": {
     "id": "croptopia:salsa",

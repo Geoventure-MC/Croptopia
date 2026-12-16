@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "${dependent}:barley"
-    }
+    "#c:barley"
   ],
   "result": {
     "count": 1,

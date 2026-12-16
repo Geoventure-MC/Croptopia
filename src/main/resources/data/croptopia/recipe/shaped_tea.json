@@ -6,12 +6,8 @@
     " 1 "
   ],
   "key": {
-    "1": {
-      "tag": "${dependent}:water_bottles"
-    },
-    "2": {
-      "tag": "${dependent}:tea_leaves"
-    }
+    "1": "#c:water_bottles",
+    "2": "#c:tea_leaves"
   },
   "result": {
     "id": "croptopia:tea",

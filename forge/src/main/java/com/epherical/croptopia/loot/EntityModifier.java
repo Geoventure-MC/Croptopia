@@ -8,7 +8,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -17,8 +17,8 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -49,18 +49,18 @@ public class EntityModifier extends LootModifier {
      *
      * @param conditionsIn the ILootConditions that need to be matched before the loot is modified.
      */
-    protected EntityModifier(LootItemCondition[] conditionsIn, Item item, int weight, int min, int max) {
-        super(conditionsIn);
+    protected EntityModifier(java.util.Optional<net.minecraft.core.Holder<LootItemCondition>> conditionsIn, int priority, Item item, int weight, int min, int max) {
+        super(conditionsIn, priority);
         this.item = item;
         this.weight = weight;
         this.min = min;
         this.max = max;
         LootPool.Builder builder = LootPool.lootPool();
-        builder.setRolls(ConstantValue.exactly(1));
-        builder.setBonusRolls(ConstantValue.exactly(0));
+        builder.setRolls(ContextIntProviders.exactly(1));
+        builder.setBonusRolls(ContextFloatProviders.exactly(0));
         builder.add(LootItem.lootTableItem(item)
                 .setWeight(weight)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max), false)));
+                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max), false)));
         pool = builder.build();
     }
 

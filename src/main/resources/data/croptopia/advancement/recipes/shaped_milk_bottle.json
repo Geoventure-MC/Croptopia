@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["minecraft:milk_bucket"]
+            "items": [
+              "minecraft:milk_bucket"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_milk_bottle"
+        "recipes": "croptopia:shaped_milk_bottle"
       }
     }
   },

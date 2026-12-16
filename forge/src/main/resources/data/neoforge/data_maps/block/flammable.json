@@ -1,0 +1,8 @@
+{
+  "values": {
+    "croptopia:cinnamon_log": { "ignite_odds": 5, "burn_odds": 5 },
+    "croptopia:cinnamon_wood": { "ignite_odds": 5, "burn_odds": 5 },
+    "croptopia:stripped_cinnamon_log": { "ignite_odds": 5, "burn_odds": 5 },
+    "croptopia:stripped_cinnamon_wood": { "ignite_odds": 5, "burn_odds": 5 }
+  }
+}

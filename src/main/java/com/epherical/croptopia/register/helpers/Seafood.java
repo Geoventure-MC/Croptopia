@@ -50,8 +50,10 @@ public class Seafood implements ItemConvertibleWithPlural {
     public void registerItem(RegisterFunction<Item> register, FoodConstructor foodConstructor) {
         item = register.register(CroptopiaMod.createIdentifier(name), () -> {
             if (name.contains("GLOWING")) {
-                return new Item(createGroup().food(FoodConstructor.createBuilder(foodConstructor)
-                        .effect(new MobEffectInstance(MobEffects.GLOWING, 4000, 1), 1.0F).build()));
+                return new Item(createGroup().food(FoodConstructor.createFood(foodConstructor),
+                        net.minecraft.world.item.component.Consumables.defaultFood()
+                                .onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
+                                        new MobEffectInstance(MobEffects.GLOWING, 4000, 1), 1.0F)).build()));
             } else {
                 return new Item(createGroup().food(FoodConstructor.createFood(foodConstructor)));
             }

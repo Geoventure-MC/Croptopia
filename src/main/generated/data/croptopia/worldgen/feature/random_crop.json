@@ -1,0 +1,530 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "croptopia:artichoke_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:asparagus_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:barley_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:basil_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:bellpepper_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:blackbean_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:blackberry_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:blueberry_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:broccoli_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:cabbage_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:cantaloupe_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:cauliflower_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:celery_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:coffee_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:corn_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:cranberry_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:cucumber_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:currant_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:eggplant_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:elderberry_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:garlic_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:ginger_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:grape_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:greenbean_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:greenonion_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 60
+      },
+      {
+        "data": {
+          "id": "croptopia:honeydew_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:hops_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:kale_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:kiwi_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:leek_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:lettuce_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:mustard_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:oat_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:olive_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:onion_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:peanut_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:chile_pepper_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:pineapple_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:radish_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:raspberry_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:rhubarb_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:rice_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:rutabaga_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:saguaro_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:soybean_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:spinach_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:squash_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:strawberry_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:sweetpotato_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:tomatillo_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:tomato_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:turmeric_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:turnip_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:yam_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:zucchini_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:vanilla_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 20
+      },
+      {
+        "data": {
+          "id": "croptopia:pepper_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      },
+      {
+        "data": {
+          "id": "croptopia:tea_crop",
+          "properties": {
+            "age": "7"
+          }
+        },
+        "weight": 10
+      }
+    ]
+  }
+}

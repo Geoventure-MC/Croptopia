@@ -1,40 +1,17 @@
 package com.epherical.croptopia.items;
 
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.Level;
 
+/**
+ * Plat servi dans un bol.
+ * <p>
+ * Portage 26.3 : le bol vide est rendu par {@code use_remainder} (usingConvertsTo), comme la soupe vanilla ; la
+ * nourriture est appliquée par le composant {@code consumable}.
+ */
 public class Soup extends Item {
 
-
     public Soup(Properties settings) {
-        super(settings);
-    }
-
-    public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
-        Player playerEntity = user instanceof Player ? (Player)user : null;
-        if (playerEntity != null) {
-            if (!playerEntity.getAbilities().instabuild) {
-                if (stack.has(DataComponents.FOOD)) {
-                    user.eat(world, stack);
-                }
-            }
-        }
-
-        if (playerEntity == null || !playerEntity.getAbilities().instabuild) {
-            if (stack.isEmpty()) {
-                return new ItemStack(Items.BOWL);
-            }
-
-            if (playerEntity != null) {
-                playerEntity.getInventory().add(new ItemStack(Items.BOWL));
-            }
-        }
-
-        return stack;
+        super(settings.usingConvertsTo(Items.BOWL));
     }
 }

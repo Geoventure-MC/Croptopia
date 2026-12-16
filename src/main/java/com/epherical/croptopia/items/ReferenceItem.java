@@ -18,8 +18,8 @@ public class ReferenceItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack item, TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(item, level, tooltip, flag);
-        tooltip.add(component);
+    public void appendHoverText(ItemStack item, TooltipContext level, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(item, level, display, tooltip, flag);
+        tooltip.accept(component);
     }
 }

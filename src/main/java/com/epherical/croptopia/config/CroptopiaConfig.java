@@ -1,77 +1,74 @@
 package com.epherical.croptopia.config;
 
-import com.epherical.epherolib.config.CommonConfig;
-import com.epherical.epherolib.libs.org.spongepowered.configurate.CommentedConfigurationNode;
-import com.epherical.epherolib.libs.org.spongepowered.configurate.ConfigurationNode;
-import com.epherical.epherolib.libs.org.spongepowered.configurate.loader.AbstractConfigurationLoader;
-import com.epherical.epherolib.libs.org.spongepowered.configurate.serialize.SerializationException;
 import com.google.common.collect.HashMultimap;
-import com.google.common.collect.Multimap;
 import com.google.common.collect.TreeMultimap;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-import java.util.ArrayList;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.List;
 import java.util.Map;
 
 import static com.epherical.croptopia.common.generator.PlacedFeatureKeys.*;
 
-public class CroptopiaConfig extends CommonConfig {
+/**
+ * Croptopia's settings. Geoventure port (26.3): EpheroLib's Configurate (HOCON) loader is gone; the two switches are read
+ * from an optional JSON file ({@code config/croptopia.json}, written with the defaults when missing) and the tree
+ * placement per biome is the built-in default of Croptopia 3.0.5 ({@link #defaultTrees}).
+ */
+public class CroptopiaConfig {
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     public boolean generateSaltInWorld = true;
-    public List<TreeConfiguration> treeConfigurations = new ArrayList<>();
-    public TreeMultimap<ResourceKey<Biome>, TreeConfiguration> treeMap = TreeMultimap.create(
+    public boolean rightClickHarvest = true;
+    public final TreeMultimap<ResourceKey<Biome>, TreeConfiguration> treeMap = TreeMultimap.create(
             Comparator.comparing(ResourceKey::toString),
             Comparator.comparing(o -> o.getFeatureKey().toString()));
-    public boolean rightClickHarvest = true;
 
-
-    public CroptopiaConfig(AbstractConfigurationLoader.Builder<?, ?> loaderBuilder, String configName) {
-        super(loaderBuilder, configName);
+    public CroptopiaConfig() {
+        for (Map.Entry<ResourceKey<PlacedFeature>, Collection<ResourceKey<Biome>>> entry : defaultTrees().asMap().entrySet()) {
+            TreeConfiguration tree = new TreeConfiguration(entry.getKey(), entry.getValue());
+            for (ResourceKey<Biome> biome : tree.getTreesAllowedInBiome()) treeMap.put(biome, tree);
+        }
     }
 
-    /*@Override*/
-    public void parseConfig(CommentedConfigurationNode node) {
-        configVersion = node.node("version").getInt(configVersion);
-        generateSaltInWorld = node.node("generateSaltInWorld").getBoolean(generateSaltInWorld);
-        rightClickHarvest = node.node("rightCLickHarvest").getBoolean(rightClickHarvest);
+    /** Reads {@code file} when it exists, else writes the defaults there. A broken file keeps the defaults. */
+    public CroptopiaConfig load(Path file) {
         try {
-            treeConfigurations = node.node("treeConfig").getList(TreeConfiguration.class);
-            if (treeConfigurations == null) treeConfigurations = new ArrayList<>();
-            for (TreeConfiguration treeConfiguration : treeConfigurations) {
-                for (ResourceKey<Biome> biomeResourceKey : treeConfiguration.getTreesAllowedInBiome()) {
-                    treeMap.put(biomeResourceKey, treeConfiguration);
+            if (Files.isRegularFile(file)) {
+                JsonObject json = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), JsonObject.class);
+                if (json != null) {
+                    if (json.has("generateSaltInWorld")) generateSaltInWorld = json.get("generateSaltInWorld").getAsBoolean();
+                    if (json.has("rightClickHarvest")) rightClickHarvest = json.get("rightClickHarvest").getAsBoolean();
                 }
+            } else {
+                JsonObject json = new JsonObject();
+                json.addProperty("generateSaltInWorld", generateSaltInWorld);
+                json.addProperty("rightClickHarvest", rightClickHarvest);
+                Files.createDirectories(file.getParent());
+                Files.writeString(file, GSON.toJson(json), StandardCharsets.UTF_8);
             }
-        } catch (SerializationException e) {
-            e.printStackTrace();
+        } catch (IOException | RuntimeException e) {
+            org.slf4j.LoggerFactory.getLogger("croptopia").warn("Croptopia: could not read {}, keeping the defaults", file, e);
         }
-
+        return this;
     }
 
-    /*@Override*/
-    public CommentedConfigurationNode generateConfig(CommentedConfigurationNode node) {
-        try {
-            node.node("version").set(configVersion).comment("Config Version, don't edit");
-            node.node("generateSaltInWorld").set(generateSaltInWorld);
-            node.node("rightClickHarvest").set(rightClickHarvest).set("Determines whether or not right click harvesting works (forge only)");
-            generateTreeConfig(node, "treeConfig");
-        } catch (SerializationException e) {
-            e.printStackTrace();
-        }
-        return node;
-    }
-
-    private void generateTreeConfig(CommentedConfigurationNode node, String nodeToAdd) {
+    private static HashMultimap<ResourceKey<PlacedFeature>, ResourceKey<Biome>> defaultTrees() {
         Collection<ResourceKey<Biome>> forestBiomes = Arrays.asList(Biomes.FOREST, Biomes.WINDSWEPT_FOREST, Biomes.FLOWER_FOREST);
         Collection<ResourceKey<Biome>> jungleBiomes = Arrays.asList(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE);
         Collection<ResourceKey<Biome>> plainsKeys = Arrays.asList(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
@@ -255,24 +252,14 @@ public class CroptopiaConfig extends CommonConfig {
                 ORANGE_TREE_PLACED_KEY,
                 NECTARINE_TREE_PLACED_KEY);
 
-        List<TreeConfiguration> allTreeConfigs = new ArrayList<>();
-        for (Map.Entry<ResourceKey<PlacedFeature>, Collection<ResourceKey<Biome>>> entry : biomes.asMap().entrySet()) {
-            allTreeConfigs.add(new TreeConfiguration(entry.getKey(), entry.getValue()));
-        }
-
-        ConfigurationNode node1 = node.node(nodeToAdd);
-        try {
-            node1.setList(TreeConfiguration.class, allTreeConfigs);
-        } catch (SerializationException e) {
-            e.printStackTrace();
-        }
+        return biomes;
     }
 
-    private static ResourceLocation travID(String name) {
-        return ResourceLocation.fromNamespaceAndPath("traverse", name);
+    private static Identifier travID(String name) {
+        return Identifier.fromNamespaceAndPath("traverse", name);
     }
 
-    private static ResourceLocation bygID(String name) {
-        return ResourceLocation.fromNamespaceAndPath("byg", name);
+    private static Identifier bygID(String name) {
+        return Identifier.fromNamespaceAndPath("byg", name);
     }
 }

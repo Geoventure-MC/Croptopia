@@ -1,24 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:nuts"
-    },
-    {
-      "tag": "${dependent}:nuts"
-    },
-    {
-      "tag": "${dependent}:nuts"
-    },
-    {
-      "tag": "${dependent}:raisins"
-    },
-    {
-      "tag": "${dependent}:salts"
-    },
-    {
-      "tag": "${dependent}:chocolates"
-    }
+    "#c:nuts",
+    "#c:nuts",
+    "#c:nuts",
+    "#c:raisins",
+    "#c:salts",
+    "#c:chocolates"
   ],
   "result": {
     "id": "croptopia:trail_mix",

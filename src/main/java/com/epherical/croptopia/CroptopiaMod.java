@@ -4,12 +4,11 @@ import com.epherical.croptopia.blocks.LeafCropBlock;
 import com.epherical.croptopia.common.MiscNames;
 import com.epherical.croptopia.common.PlatformAdapter;
 import com.epherical.croptopia.config.CroptopiaConfig;
-import com.epherical.croptopia.config.IdentifierSerializer;
 import com.epherical.croptopia.config.TreeConfiguration;
 import com.epherical.croptopia.items.SeedItem;
 import com.epherical.croptopia.register.Composter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
@@ -35,43 +34,51 @@ public record CroptopiaMod(PlatformAdapter<?> platform, CroptopiaConfig config) 
     public CroptopiaMod(PlatformAdapter<?> platform, CroptopiaConfig config) {
         this.platform = platform;
         this.config = config;
-        config.addSerializer(TreeConfiguration.class, TreeConfiguration.Serializer.INSTANCE);
-        config.addSerializer(ResourceLocation.class, IdentifierSerializer.INSTANCE);
-        config.loadConfig(MiscNames.MOD_ID);
         mod = this;
     }
 
-    public void registerCompost() {
-        Composter composter = new Composter();
-        composter.init();
+    public void registerCompost(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent event) {
+        new Composter().init(event);
     }
 
     public static CroptopiaMod getInstance() {
         return mod;
     }
 
+    /**
+     * Portage 26.3 : identifiant de l'entrée en cours d'enregistrement. Les propriétés de bloc et d'objet doivent
+     * porter leur identifiant dès la construction ; l'enregistrement NeoForge le pose avant d'appeler chaque fournisseur.
+     */
+    public static Identifier registering;
+
     public static Item.Properties createGroup() {
-        return new Item.Properties();
+        return new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM,
+                java.util.Objects.requireNonNull(registering, "objet Croptopia créé hors enregistrement")));
     }
 
-    public static ResourceLocation createIdentifier(String name) {
-        return ResourceLocation.fromNamespaceAndPath(MiscNames.MOD_ID, name);
+    public static BlockBehaviour.Properties blockProps() {
+        return BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                java.util.Objects.requireNonNull(registering, "bloc Croptopia créé hors enregistrement")));
+    }
+
+    public static Identifier createIdentifier(String name) {
+        return Identifier.fromNamespaceAndPath(MiscNames.MOD_ID, name);
     }
 
     public static BlockBehaviour.Properties createCropSettings() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP);
+        return CroptopiaMod.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP);
     }
 
     public static LeafCropBlock createLeavesBlock() {
-        return new LeafCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).ignitedByLava().randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(CroptopiaMod::canSpawnOnLeaves).isSuffocating((a, b, c) -> false).isViewBlocking((a, b, c) -> false));
+        return new LeafCropBlock(CroptopiaMod.blockProps().mapColor(MapColor.PLANT).strength(0.2F).ignitedByLava().randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(CroptopiaMod::canSpawnOnLeaves).isSuffocating((a, b, c) -> false).isViewBlocking((a, b, c, d) -> false));
     }
 
     public static LeavesBlock createRegularLeavesBlock() {
-        return new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).ignitedByLava().randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(CroptopiaMod::canSpawnOnLeaves).isSuffocating(CroptopiaMod::never).isViewBlocking(CroptopiaMod::never));
+        return new net.minecraft.world.level.block.TintedParticleLeavesBlock(0.01F, CroptopiaMod.blockProps().mapColor(MapColor.PLANT).strength(0.2F).ignitedByLava().randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(CroptopiaMod::canSpawnOnLeaves).isSuffocating(CroptopiaMod::never).isViewBlocking((a, b, c, d) -> false));
     }
 
     public static BlockBehaviour.Properties createSaplingSettings() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.GRASS);
+        return CroptopiaMod.blockProps().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS);
     }
 
     private static boolean never(BlockState state, BlockGetter world, BlockPos pos) {
@@ -79,6 +86,6 @@ public record CroptopiaMod(PlatformAdapter<?> platform, CroptopiaConfig config) 
     }
 
     public static boolean canSpawnOnLeaves(BlockState state, BlockGetter world, BlockPos pos, EntityType<?> type) {
-        return type == EntityType.OCELOT || type == EntityType.PARROT;
+        return type == net.minecraft.world.entity.EntityTypes.OCELOT || type == net.minecraft.world.entity.EntityTypes.PARROT;
     }
 }

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
   "type": "immersiveengineering:cloche",
   "input": {
     "item": "croptopia:turnip_seed"
@@ -19,11 +25,5 @@
   "render": {
     "type": "crop",
     "block": "croptopia:turnip_crop"
-  },
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "immersiveengineering"
-    }
-  ]
+  }
 }

@@ -6,21 +6,11 @@
     " 5 "
   ],
   "key": {
-    "1": {
-      "item": "minecraft:potato"
-    },
-    "2": {
-      "tag": "${dependent}:flour"
-    },
-    "3": {
-      "tag": "${dependent}:greenonions"
-    },
-    "4": {
-      "item": "croptopia:bacon"
-    },
-    "5": {
-      "tag": "${dependent}:water_bottles"
-    }
+    "1": "minecraft:potato",
+    "2": "#c:flour",
+    "3": "#c:greenonions",
+    "4": "croptopia:bacon",
+    "5": "#c:water_bottles"
   },
   "result": {
     "id": "croptopia:potato_soup",

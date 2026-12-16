@@ -11,7 +11,9 @@
       "conditions": {
         "items": [
           {
-            "items": ["croptopia:buttered_toast"]
+            "items": [
+              "croptopia:buttered_toast"
+            ]
           }
         ]
       }
@@ -19,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "croptopia:shaped_toast_sandwich"
+        "recipes": "croptopia:shaped_toast_sandwich"
       }
     }
   },

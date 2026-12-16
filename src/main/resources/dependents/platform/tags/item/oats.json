@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "croptopia:oat",
-    "#${dependent}:crops/oats",
-    "#${dependent}:grain/oats"
-  ]
-}

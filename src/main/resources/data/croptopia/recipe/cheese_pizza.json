@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:doughs"
-    },
-    {
-      "tag": "${dependent}:cheeses"
-    },
-    {
-      "tag": "${dependent}:tomatoes"
-    },
-    {
-      "tag": "${dependent}:cheeses"
-    },
-    {
-      "item": "croptopia:frying_pan"
-    }
+    "#c:doughs",
+    "#c:cheeses",
+    "#c:tomatoes",
+    "#c:cheeses",
+    "croptopia:frying_pan"
   ],
   "result": {
     "id": "croptopia:cheese_pizza",

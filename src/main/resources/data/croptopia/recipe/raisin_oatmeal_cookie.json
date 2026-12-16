@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "${dependent}:raisins"
-    },
-    {
-      "item": "croptopia:oatmeal"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "${dependent}:flour"
-    }
+    "#c:raisins",
+    "croptopia:oatmeal",
+    "minecraft:sugar",
+    "#c:flour"
   ],
   "result": {
     "id": "croptopia:raisin_oatmeal_cookie",
