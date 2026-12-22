@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "croptopia:olive"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "croptopia:olive_tree_crop",
+        "state": {
+          "age": "3"
+        }
+      }
+    }
+  ],
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  }
+}

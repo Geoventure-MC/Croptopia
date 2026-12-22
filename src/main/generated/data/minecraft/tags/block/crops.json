@@ -83,6 +83,7 @@
     "croptopia:persimmon_crop",
     "croptopia:plum_crop",
     "croptopia:starfruit_crop",
-    "croptopia:walnut_crop"
+    "croptopia:walnut_crop",
+    "croptopia:olive_tree_crop"
   ]
 }

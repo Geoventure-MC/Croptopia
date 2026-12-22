@@ -143,6 +143,7 @@ b pamhc2trees:pamcandlenut croptopia:walnut_crop
 b pamhc2trees:pamcashew croptopia:cashew_crop
 b pamhc2trees:pamcherry croptopia:cherry_crop
 b pamhc2trees:pamchestnut croptopia:walnut_crop
+b pamhc2trees:pamcinnamon croptopia:cinnamon_log
 b pamhc2trees:pamcoconut croptopia:coconut_crop
 b pamhc2trees:pamdate croptopia:date_crop
 b pamhc2trees:pamdragonfruit croptopia:dragonfruit_crop
@@ -159,6 +160,7 @@ b pamhc2trees:pamlychee croptopia:cherry_crop
 b pamhc2trees:pammango croptopia:mango_crop
 b pamhc2trees:pammaple croptopia:pecan_crop
 b pamhc2trees:pamnutmeg croptopia:nutmeg_crop
+b pamhc2trees:pamolive croptopia:olive_tree_crop
 b pamhc2trees:pamorange croptopia:orange_crop
 b pamhc2trees:pampapaya croptopia:mango_crop
 b pamhc2trees:pampaperbark croptopia:pecan_crop
@@ -1537,7 +1539,7 @@ i pamhc2trees:maple_sapling croptopia:pecan_sapling
 i pamhc2trees:maplesyrupitem croptopia:trail_mix
 i pamhc2trees:nutmeg_sapling croptopia:nutmeg_sapling
 i pamhc2trees:nutmegitem croptopia:nutmeg
-i pamhc2trees:olive_sapling croptopia:cherry_sapling
+i pamhc2trees:olive_sapling croptopia:olive_seed
 i pamhc2trees:oliveitem croptopia:olive
 i pamhc2trees:orange_sapling croptopia:orange_sapling
 i pamhc2trees:orangeitem croptopia:orange

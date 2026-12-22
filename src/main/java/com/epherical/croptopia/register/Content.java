@@ -497,6 +497,8 @@ public class Content {
         }
 
         SALT_ORE_BLOCK = register.register(createIdentifier(BlockNames.SALT_ORE), () ->new Block(com.epherical.croptopia.CroptopiaMod.blockProps().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND)));
+        // Oliviers des cartes 1.20.1 (Pam's) : chez Croptopia, l'olive ne pousse qu'au sol.
+        com.epherical.croptopia.CroptopiaMod.leafBlocks.add(register.register(createIdentifier("olive_tree_crop"), com.epherical.croptopia.CroptopiaMod::createLeavesBlock));
         for (String climate : com.epherical.croptopia.blocks.GardenBlock.CLIMATES) {
             GARDENS.put(climate, register.register(createIdentifier(climate + "_garden"), () -> new com.epherical.croptopia.blocks.GardenBlock(
                     com.epherical.croptopia.CroptopiaMod.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak().ignitedByLava().sound(SoundType.GRASS))));

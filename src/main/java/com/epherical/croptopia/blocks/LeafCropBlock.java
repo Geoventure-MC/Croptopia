@@ -157,7 +157,8 @@ public class LeafCropBlock extends CroptopiaCropBlock {
     }
 
     private static int getDistanceFromLog(BlockState state) {
-        if (state.is(BlockTags.LOGS)) {
+        // Geoventure : une feuille permanente (arbres posés par les générateurs de cartes) porte le fruit comme un tronc.
+        if (state.is(BlockTags.LOGS) || state.getBlock() instanceof LeavesBlock && state.getValue(LeavesBlock.PERSISTENT)) {
             return 0;
         } else {
             return state.getBlock() instanceof LeafCropBlock || state.getBlock() instanceof LeavesBlock ? state.getValue(DISTANCE) : 7;
