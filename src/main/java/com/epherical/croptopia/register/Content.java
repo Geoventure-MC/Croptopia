@@ -484,6 +484,8 @@ public class Content {
 
 
 
+    /** Jardins sauvages par climat (Geoventure). */
+    public static final java.util.Map<String, Block> GARDENS = new java.util.LinkedHashMap<>();
     public static Block SALT_ORE_BLOCK;
     public static Item SALT_ORE;
 
@@ -495,6 +497,10 @@ public class Content {
         }
 
         SALT_ORE_BLOCK = register.register(createIdentifier(BlockNames.SALT_ORE), () ->new Block(com.epherical.croptopia.CroptopiaMod.blockProps().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND)));
+        for (String climate : com.epherical.croptopia.blocks.GardenBlock.CLIMATES) {
+            GARDENS.put(climate, register.register(createIdentifier(climate + "_garden"), () -> new com.epherical.croptopia.blocks.GardenBlock(
+                    com.epherical.croptopia.CroptopiaMod.blockProps().mapColor(MapColor.PLANT).noCollision().instabreak().ignitedByLava().sound(SoundType.GRASS))));
+        }
     }
 
 
@@ -691,6 +697,7 @@ public class Content {
                 Component.literal("Patricia! Daddy want the Big Breakfast").setStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))));
 
         SALT_ORE = register.register(createIdentifier(ItemNamesV2.SALT_ORE), () ->  new BlockItem(SALT_ORE_BLOCK, createGroup()));
+        GARDENS.forEach((climate, garden) -> register.register(createIdentifier(climate + "_garden"), () -> new BlockItem(garden, createGroup())));
     }
 
     public static Stream<Item> createCropStream() {

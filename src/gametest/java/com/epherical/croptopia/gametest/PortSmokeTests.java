@@ -52,6 +52,52 @@ public final class PortSmokeTests {
             h.assertTrue(blocks > 100, "blocs croptopia enregistrés : " + blocks);
             h.succeed();
         });
+        // Anciens ids de Pam's : chaque ligne de la table mène à un bloc ou un objet réel (geomods : seulement s'il est là).
+        TESTS.put("pam_aliases_resolve", h -> {
+            List<String> bad = new ArrayList<>();
+            int n = 0;
+            try (var in = new java.io.BufferedReader(new java.io.InputStreamReader(
+                    PortSmokeTests.class.getResourceAsStream("/data/croptopia/compat/pamhc2.txt")))) {
+                for (String l; (l = in.readLine()) != null; ) {
+                    String[] p = l.split(" ");
+                    if (p.length != 3 || p[2].startsWith("geomods:")) continue;
+                    n++;
+                    var reg = p[0].equals("b") ? BuiltInRegistries.BLOCK : BuiltInRegistries.ITEM;
+                    var to = reg.getOptional(Identifier.parse(p[2]));
+                    if (to.isEmpty() || !to.equals(reg.getOptional(Identifier.parse(p[1])))) bad.add(l);
+                }
+            } catch (java.io.IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+            h.assertTrue(bad.isEmpty() && n > 1500, n + " lignes, sans cible : " + bad);
+            h.succeed();
+        });
+        // Un fruit et un jardin de la carte 1.20.1, tels qu'écrits dans un chunk (« age=7 » n'existe pas chez l'arbre).
+        TESTS.put("pam_map_blocks_load", h -> {
+            for (String[] c : new String[][] {{"pamhc2trees:pampistachio", "cashew_crop"}, {"pamhc2crops:windygarden", "windy_garden"}}) {
+                var tag = new net.minecraft.nbt.CompoundTag();
+                tag.putString("id", c[0]);
+                var props = new net.minecraft.nbt.CompoundTag();
+                props.putString("age", "7");
+                props.putString("waterlogged", "false");
+                tag.put("properties", props);
+                BlockState s = BlockState.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag).resultOrPartial().orElseThrow();
+                h.assertTrue(BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().equals(c[1]), c[0] + " -> " + s);
+            }
+            h.succeed();
+        });
+        TESTS.put("gardens_drop_a_crop", h -> {
+            BlockPos p = new BlockPos(1, 2, 1);
+            h.setBlock(p.below(), net.minecraft.world.level.block.Blocks.GRAVEL);
+            Content.GARDENS.forEach((climate, garden) -> {
+                h.setBlock(p, garden);
+                h.assertTrue(h.getBlockState(p).canSurvive(h.getLevel(), h.absolutePos(p)), climate + " tient sur du gravier");
+                List<ItemStack> drops = net.minecraft.world.level.block.Block.getDrops(h.getBlockState(p), h.getLevel(), h.absolutePos(p), null);
+                h.assertTrue(drops.size() == 1 && BuiltInRegistries.ITEM.getKey(drops.getFirst().getItem()).getNamespace().equals(MiscNames.MOD_ID),
+                        climate + " donne " + drops);
+            });
+            h.succeed();
+        });
         TESTS.put("every_item_has_a_model_definition", h -> {
             List<String> missing = new ArrayList<>();
             for (Identifier id : BuiltInRegistries.ITEM.keySet()) {

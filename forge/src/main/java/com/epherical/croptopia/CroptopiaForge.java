@@ -190,6 +190,7 @@ public class CroptopiaForge {
         @SubscribeEvent
         public static void onRegister(RegisterEvent event) {
             if (event.getRegistryKey().equals(Registries.ITEM)) {
+                PamAliases.add(event.getRegistry(), "i");
                 CROPTOPIA_ITEM_GROUP = CreativeModeTab.builder()
                         .title(Component.translatable("itemGroup.croptopia"))
                         .displayItems((featureFlagSet, output) ->
@@ -220,6 +221,7 @@ public class CroptopiaForge {
                 });
             }
             if (event.getRegistryKey().equals(Registries.BLOCK)) {
+                PamAliases.add(event.getRegistry(), "b");
                 Content.registerBlocks((id, supplier) -> {
                     if (Content.BLOCK_REGISTER.getManipulations().containsKey(id)) {
                         supplier = Content.BLOCK_REGISTER.getManipulations().get(id);
