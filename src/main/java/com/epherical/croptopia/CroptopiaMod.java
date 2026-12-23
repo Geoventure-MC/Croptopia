@@ -39,6 +39,7 @@ public record CroptopiaMod(PlatformAdapter<?> platform, CroptopiaConfig config) 
 
     public void registerCompost(net.neoforged.neoforge.event.ModifyDefaultComponentsEvent event) {
         new Composter().init(event);
+        com.epherical.croptopia.register.WoodFuels.apply(event);
     }
 
     public static CroptopiaMod getInstance() {
